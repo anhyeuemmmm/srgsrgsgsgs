@@ -1,0 +1,70 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+/* nền sao */
+canvas#stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* vùng trái tim */
+#heartGroup {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  z-index: 1;
+}
+
+#heartGroup img {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.6s ease;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.7);
+}
+
+#heartGroup img.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* chữ rơi */
+#fallingText {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.falling {
+  position: absolute;
+  color: pink;
+  font-size: 24px;
+  opacity: 0.9;
+  animation: fall linear forwards;
+  text-shadow: 0 0 10px rgba(255,105,180,0.8);
+}
+
+@keyframes fall {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
